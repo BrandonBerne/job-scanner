@@ -1,0 +1,38 @@
+# Environment variables & secrets
+.env
+.env.*
+*.key
+*.pem
+credentials.json
+token.json
+profile.json
+
+# Local database & personal job logs
+job_tracker.db
+*.db
+*.sqlite
+*.sqlite3
+*.csv
+ky_weekly_export_*.csv
+historical_import.csv
+job_dashboard.html
+
+# Personal resumes & documents
+resumes/
+*.docx
+*.pdf
+
+# Archives & logs
+*.zip
+*.log
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Google Drive temp folder
+.tmp.driveupload/
