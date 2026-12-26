@@ -36,3 +36,4 @@ env/
 
 # Google Drive temp folder
 .tmp.driveupload/
+.aider*
