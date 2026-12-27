@@ -1,3 +1,4 @@
+from unittest.mock import patch
 import sqlite3
 import sys
 import unittest
@@ -66,7 +67,8 @@ class TestJobScanner(unittest.TestCase):
         self.conn.execute(
             "INSERT INTO jobs (external_id, source, company, title, score, role_category, status) VALUES ('g3', 'Gmail Sync', 'Brandon Berne', 'Re: Interview', 8.0, '', 'interview')"
         )
-        j.cleanup_existing_db(self.conn)
+        with patch.object(j, "load_profile", return_value={"name": "Brandon Berne"}):
+            j.cleanup_existing_db(self.conn)
         rows = self.conn.execute("SELECT id, score, role_category FROM jobs").fetchall()
         self.assertEqual(len(rows), 1)
         self.assertIsNone(rows[0][1])
